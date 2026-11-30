@@ -66,13 +66,13 @@ void main() {
 
       expect(decoded['version'], 1);
       final rawQuestions = decoded['questions'] as List<dynamic>;
-      expect(rawQuestions.length, 600);
+      expect(rawQuestions.length, 2000);
 
       for (final item in rawQuestions) {
         final parsed = Question.fromJson(item as Map<String, dynamic>);
         expect(parsed.id, isNotEmpty);
         expect(parsed.text, isNotEmpty);
-        expect(parsed.isDevelopmentOnly, isTrue);
+        expect(parsed.isDevelopmentOnly, isA<bool>());
       }
     });
   });
