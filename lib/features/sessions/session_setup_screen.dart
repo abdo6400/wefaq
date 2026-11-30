@@ -122,6 +122,10 @@ class _SessionSetupScreenState extends State<SessionSetupScreen> {
     Topic.familyRelations => Icons.home_outlined,
     Topic.finances => Icons.account_balance_wallet_outlined,
     Topic.coreValues => Icons.auto_awesome_outlined,
+    Topic.housing => Icons.apartment_outlined,
+    Topic.children => Icons.child_care_outlined,
+    Topic.faith => Icons.auto_stories_outlined,
+    Topic.workLife => Icons.work_outline,
     null => Icons.shuffle_rounded,
   };
 
