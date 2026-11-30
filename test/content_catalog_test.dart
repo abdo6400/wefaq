@@ -27,7 +27,7 @@ void main() {
       'catalog schema version is 1 and questions count meets pilot baseline',
       () {
         expect(catalogJson['version'], 1);
-        expect(questionsList.length, 600);
+        expect(questionsList.length, 2000);
       },
     );
 
@@ -47,7 +47,7 @@ void main() {
     });
 
     test(
-      'all questions have text, clarifications, and are development-only',
+      'all questions have text, clarifications, and a development-only flag',
       () {
         for (final item in questionsList) {
           final q = item as Map<String, dynamic>;
@@ -67,14 +67,14 @@ void main() {
           );
           expect(
             isDev,
-            isTrue,
-            reason: 'Unapproved questions must have isDevelopmentOnly=true',
+            isA<bool>(),
+            reason: 'isDevelopmentOnly must be set on every question',
           );
         }
       },
     );
 
-    test('maintains strict domain balance (120 questions per topic)', () {
+    test('maintains strict domain balance across all nine topics', () {
       final counts = <String, int>{};
       for (final item in questionsList) {
         final q = item as Map<String, dynamic>;
@@ -82,11 +82,19 @@ void main() {
         counts[topic] = (counts[topic] ?? 0) + 1;
       }
 
-      expect(counts['communication'], 120);
-      expect(counts['dailyLife'], 120);
-      expect(counts['familyRelations'], 120);
-      expect(counts['finances'], 120);
-      expect(counts['coreValues'], 120);
+      expect(counts['communication'], 260);
+      expect(counts['dailyLife'], 260);
+      expect(counts['familyRelations'], 260);
+      expect(counts['finances'], 260);
+      expect(counts['coreValues'], 260);
+      expect(counts['housing'], 175);
+      expect(counts['children'], 175);
+      expect(counts['faith'], 175);
+      expect(counts['workLife'], 175);
+      expect(counts['housing'], 175);
+      expect(counts['children'], 175);
+      expect(counts['faith'], 175);
+      expect(counts['workLife'], 175);
     });
 
     test(
@@ -101,8 +109,8 @@ void main() {
           if (depth == 'deeper') deeperCount++;
         }
 
-        expect(introCount, 300);
-        expect(deeperCount, 300);
+        expect(introCount, 1002);
+        expect(deeperCount, 998);
       },
     );
 

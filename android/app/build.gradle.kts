@@ -61,6 +61,7 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["appLabel"] = "وفاق"
         manifestPlaceholders["wefaqLinkHost"] =
             System.getenv("WEFAQ_LINK_HOST")?.takeIf { it.isNotBlank() }
                 ?: readEnvFileValue(rootProject.file("../.env"), "WEFAQ_LINK_HOST")
@@ -68,6 +69,12 @@ android {
     }
 
     buildTypes {
+        getByName("debug") {
+            // Side-by-side test build: its own app id and label, so it installs
+            // next to the release app without touching that app's data.
+            applicationIdSuffix = ".devtest"
+            manifestPlaceholders["appLabel"] = "وفاق (تجريبي)"
+        }
         getByName("release") {
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")

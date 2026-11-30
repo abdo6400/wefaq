@@ -954,6 +954,77 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 children: [
                                   Expanded(
                                     child: TopicBentoTile(
+                                      icon: Icons.apartment_outlined,
+                                      title: Topic.housing.label,
+                                      countBadge: _topicBadge(Topic.housing),
+                                      accentColor: AppColors.topicSage,
+                                      accentBackground: AppColors.topicSageBg,
+                                      onTap: () => _openSetup(
+                                        ConversationMode.together,
+                                        Topic.housing,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.md),
+                                  Expanded(
+                                    child: TopicBentoTile(
+                                      icon: Icons.child_care_outlined,
+                                      title: Topic.children.label,
+                                      countBadge: _topicBadge(Topic.children),
+                                      accentColor: AppColors.topicTeal,
+                                      accentBackground: AppColors.topicTealBg,
+                                      onTap: () => _openSetup(
+                                        ConversationMode.together,
+                                        Topic.children,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Expanded(
+                                    child: TopicBentoTile(
+                                      icon: Icons.auto_stories_outlined,
+                                      title: Topic.faith.label,
+                                      countBadge: _topicBadge(Topic.faith),
+                                      accentColor: AppColors.topicBronze,
+                                      accentBackground: AppColors.topicBronzeBg,
+                                      onTap: () => _openSetup(
+                                        ConversationMode.together,
+                                        Topic.faith,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.md),
+                                  Expanded(
+                                    child: TopicBentoTile(
+                                      icon: Icons.work_outline,
+                                      title: Topic.workLife.label,
+                                      countBadge: _topicBadge(Topic.workLife),
+                                      accentColor: AppColors.topicTerracotta,
+                                      accentBackground:
+                                          AppColors.topicTerracottaBg,
+                                      onTap: () => _openSetup(
+                                        ConversationMode.together,
+                                        Topic.workLife,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Expanded(
+                                    child: TopicBentoTile(
                                       icon: Icons.auto_awesome_outlined,
                                       title: Topic.coreValues.label,
                                       countBadge: _topicBadge(Topic.coreValues),

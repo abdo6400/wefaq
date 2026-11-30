@@ -2,7 +2,17 @@ import '../../../../core/strings/app_strings.dart';
 
 enum ConversationMode { together, phone }
 
-enum Topic { communication, dailyLife, familyRelations, finances, coreValues }
+enum Topic {
+  communication,
+  dailyLife,
+  familyRelations,
+  finances,
+  coreValues,
+  housing,
+  children,
+  faith,
+  workLife,
+}
 
 enum Depth { introductory, deeper }
 
@@ -20,6 +30,10 @@ extension TopicLabel on Topic {
     Topic.familyRelations => AppStrings.topicFamilyRelations,
     Topic.finances => AppStrings.topicFinances,
     Topic.coreValues => AppStrings.topicValues,
+    Topic.housing => AppStrings.topicHousing,
+    Topic.children => AppStrings.topicChildren,
+    Topic.faith => AppStrings.topicFaith,
+    Topic.workLife => AppStrings.topicWorkLife,
   };
 }
 

@@ -190,6 +190,10 @@ abstract final class AppStrings {
   static const topicFamilyRelations = 'الأهل والحدود';
   static const topicFinances = 'المالية والتطلعات';
   static const topicValues = 'القيم والمبادئ';
+  static const topicHousing = 'السكن والبيت';
+  static const topicChildren = 'الأطفال والتربية';
+  static const topicFaith = 'الدين والعبادة';
+  static const topicWorkLife = 'الشغل والتوازن';
   static const topicMixed = 'مزيج شامل';
 
   // Favorites
