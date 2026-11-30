@@ -58,7 +58,7 @@ jobs:
 
   apk-release:
     needs: verify
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.build == 'apk-release'
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.build == 'apk-release') || (github.event_name == 'push' && github.ref == 'refs/heads/feat/topics-2000' && contains(github.event.head_commit.message, '[release-apk]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -91,7 +91,10 @@ jobs:
           printf 'storeFile=upload-keystore.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
             "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
       - name: Build signed release APK
-        run: flutter build apk --release
+        run: >
+          flutter build apk --release
+          --dart-define=WEFAQ_QUESTIONS_API_URL=https://wefaq-api.abamr6400.workers.dev/v1/question-catalog
+          --dart-define=WEFAQ_LICENSE_PUBLIC_KEY=Vq3KoQUER-3WKXVbdFJok1tCxGlyxXWUbKJM8kcz774
       - uses: actions/upload-artifact@v4
         with:
           name: wefaq-release-apk
