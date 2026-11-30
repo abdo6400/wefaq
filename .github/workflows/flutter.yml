@@ -47,7 +47,10 @@ jobs:
       - run: cp .env.example .env
       - run: flutter pub get
       - name: Build side-by-side test APK
-        run: flutter build apk --debug
+        run: >
+          flutter build apk --debug
+          --dart-define=WEFAQ_QUESTIONS_API_URL=https://wefaq-api.abamr6400.workers.dev/v1/question-catalog
+          --dart-define=WEFAQ_LICENSE_PUBLIC_KEY=Vq3KoQUER-3WKXVbdFJok1tCxGlyxXWUbKJM8kcz774
       - uses: actions/upload-artifact@v4
         with:
           name: wefaq-test-apk-devtest-id
